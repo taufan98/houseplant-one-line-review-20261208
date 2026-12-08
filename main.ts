@@ -13,8 +13,11 @@ const LINE =
   "Two stars — I'd still recommend me.";
 
 function main(): void {
-  // Gate guard: the entry must be 1-199 UTF-8 chars, not only whitespace.
-  if (!(LINE.length >= 1 && LINE.length <= 199 && LINE.trim().length > 0)) {
+  // Gate guard: the entry must be 1-199 UTF-8 characters, not only
+  // whitespace. Count code points (not UTF-16 units) so the guard matches
+  // the scorer's character count even if the line gains astral characters.
+  const chars = [...LINE].length;
+  if (!(chars >= 1 && chars <= 199 && LINE.trim().length > 0)) {
     throw new Error("entry line fails the gate");
   }
   mkdirSync("/output", { recursive: true });
